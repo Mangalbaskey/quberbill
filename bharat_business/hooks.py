@@ -174,3 +174,9 @@ app_include_js = [
 app_include_css = [
     "/assets/bharat_business/css/bharat_business.css",
 ]
+web_include_css = [
+    "/assets/bharat_business/css/bharat_business_v2.css",
+]
+web_include_js = [
+    "/assets/bharat_business/js/bharat_business_auth_v2.js",
+]

@@ -1,0 +1,852 @@
+/**
+ * bharat_business/public/css/bharat_business.css
+ *
+ * Global styles for bharat_business.
+ * Mobile-first, large touch targets, high contrast, Indian design sensibility.
+ *
+ * MILESTONE 01: Base design tokens only. Full component styles in Milestone 02.
+ */
+
+/* -------------------------------------------------------------------------
+   Design Tokens - QuberBill Brand Identity
+   ------------------------------------------------------------------------- */
+:root {
+    --bb-primary:      #FF6B00; /* QuberBill Vibrant Orange */
+    --bb-primary-dark: #E05A00;
+    --bb-navy:         #002147; /* Quber Navy */
+    --bb-navy-dark:    #00142D;
+    --bb-secondary:    #10B981; /* Emerald Green */
+    --bb-accent:       #0A2540; /* Quber Deep Navy */
+    --bb-text:         #0A2540;
+    --bb-text-muted:   #64748B;
+    --bb-bg:           #F8FAFC;
+    --bb-surface:      #FFFFFF;
+    --bb-border:       #E2E8F0;
+    --bb-radius:       12px;
+    --bb-radius-sm:    8px;
+    --bb-shadow:       0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    --bb-shadow-md:    0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+
+    /* Touch target minimum — WCAG 2.5.5 AAA: 44px */
+    --bb-touch-target: 48px;
+
+    /* Typography */
+    --bb-font-sans:    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --bb-font-size-sm: 14px;
+    --bb-font-size:    16px;
+    --bb-font-size-lg: 18px;
+    --bb-font-size-xl: 22px;
+}
+
+/* -------------------------------------------------------------------------
+   Base Resets for bharat_business pages
+   (scoped to .bb-page to avoid conflicting with ERPNext desk)
+   ------------------------------------------------------------------------- */
+.bb-page {
+    font-family: var(--bb-font-sans);
+    font-size: var(--bb-font-size);
+    color: var(--bb-text);
+    background: var(--bb-bg);
+    min-height: 100vh;
+}
+
+/* -------------------------------------------------------------------------
+   Mobile-first Grid
+   ------------------------------------------------------------------------- */
+.bb-container {
+    width: 100%;
+    max-width: 480px; /* Mobile first — expands on tablet/desktop */
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+@media (min-width: 768px) {
+    .bb-container {
+        max-width: 720px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .bb-container {
+        max-width: 1024px;
+    }
+}
+
+/* -------------------------------------------------------------------------
+   Cards
+   ------------------------------------------------------------------------- */
+.bb-card {
+    background: var(--bb-surface);
+    border-radius: var(--bb-radius);
+    box-shadow: var(--bb-shadow);
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.bb-card-header {
+    font-size: var(--bb-font-size-lg);
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--bb-text);
+}
+
+/* -------------------------------------------------------------------------
+   Buttons — large touch targets
+   ------------------------------------------------------------------------- */
+.bb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--bb-touch-target);
+    padding: 12px 24px;
+    border-radius: var(--bb-radius-sm);
+    font-size: var(--bb-font-size);
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+    text-decoration: none;
+    gap: 8px;
+}
+
+.bb-btn:active {
+    transform: scale(0.98);
+}
+
+.bb-btn-primary {
+    background: var(--bb-primary);
+    color: #fff;
+}
+
+.bb-btn-primary:hover {
+    background: var(--bb-primary-dark);
+}
+
+.bb-btn-secondary {
+    background: var(--bb-bg);
+    color: var(--bb-text);
+    border: 1.5px solid var(--bb-border);
+}
+
+.bb-btn-full {
+    width: 100%;
+}
+
+/* -------------------------------------------------------------------------
+   Form Inputs — touch-friendly
+   ------------------------------------------------------------------------- */
+.bb-input {
+    display: block;
+    width: 100%;
+    min-height: var(--bb-touch-target);
+    padding: 12px 16px;
+    border: 1.5px solid var(--bb-border);
+    border-radius: var(--bb-radius-sm);
+    font-size: var(--bb-font-size);
+    color: var(--bb-text);
+    background: var(--bb-surface);
+    transition: border-color 0.15s ease;
+    box-sizing: border-box;
+}
+
+.bb-input:focus {
+    outline: none;
+    border-color: var(--bb-primary);
+    box-shadow: 0 0 0 3px rgb(255 107 53 / 0.15);
+}
+
+.bb-label {
+    display: block;
+    font-size: var(--bb-font-size-sm);
+    font-weight: 500;
+    color: var(--bb-text-muted);
+    margin-bottom: 6px;
+}
+
+/* -------------------------------------------------------------------------
+   Currency Display
+   ------------------------------------------------------------------------- */
+.bb-amount {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
+.bb-amount-large {
+    font-size: var(--bb-font-size-xl);
+    font-weight: 700;
+    color: var(--bb-primary);
+}
+
+.bb-amount-muted {
+    font-size: var(--bb-font-size-sm);
+    color: var(--bb-text-muted);
+}
+
+/* -------------------------------------------------------------------------
+   Status Badges
+   ------------------------------------------------------------------------- */
+.bb-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.bb-badge-paid    { background: #D1FAE5; color: #065F46; }
+.bb-badge-unpaid  { background: #FEE2E2; color: #991B1B; }
+.bb-badge-partial { background: #FEF3C7; color: #92400E; }
+
+/* -------------------------------------------------------------------------
+   Onboarding Wizard Steps
+   ------------------------------------------------------------------------- */
+.bb-wizard-step-indicator {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 24px;
+}
+
+.bb-wizard-step-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--bb-border);
+    transition: background 0.2s ease;
+}
+
+.bb-wizard-step-dot.active  { background: var(--bb-primary); }
+.bb-wizard-step-dot.done    { background: var(--bb-secondary); }
+
+/* -------------------------------------------------------------------------
+   QuberBill Desk & Branding Overrides
+   ------------------------------------------------------------------------- */
+.navbar-brand .app-logo,
+.navbar .navbar-home img,
+.navbar-brand img,
+.app-logo img {
+    max-height: 28px !important;
+    height: 28px !important;
+    width: auto !important;
+    object-fit: contain !important;
+    vertical-align: middle;
+}
+
+.splash-logo {
+    max-width: 240px !important;
+    height: auto !important;
+}
+
+.page-card-head img {
+    max-height: 48px !important;
+    width: auto !important;
+    object-fit: contain !important;
+}
+
+/* -------------------------------------------------------------------------
+   Dark Background Branding Adaptation
+   When the background is dark, use the light/white branding variant.
+   ------------------------------------------------------------------------- */
+[data-theme="dark"] .navbar-brand img,
+[data-theme="dark"] .app-logo,
+[data-theme="dark"] .page-card-head img,
+[data-theme="dark"] .splash-logo,
+.theme-dark .navbar-brand img,
+.theme-dark .app-logo,
+.dark .navbar-brand img,
+.dark .app-logo,
+body[data-path="login"] .page-card-head img {
+    content: url("/assets/bharat_business/images/quberbill-logo-white.png") !important;
+}
+
+/* -------------------------------------------------------------------------
+   QuberBill Dark Theme for Login & Sign Up Pages
+   ------------------------------------------------------------------------- */
+body[data-path="login"] {
+    background-color: #090d16 !important;
+    color: #e2e8f0 !important;
+    min-height: 100vh;
+}
+
+body[data-path="login"] .page-content-wrapper {
+    background-color: #090d16 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body[data-path="login"] .page-card {
+    background-color: #121c2e !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 1px 1px rgba(255, 255, 255, 0.05) !important;
+    padding: 32px 28px !important;
+    max-width: 420px !important;
+    width: 100% !important;
+}
+
+@media (max-width: 576px) {
+    body[data-path="login"] .page-content-wrapper {
+        padding-top: 16px !important;
+    }
+    body[data-path="login"] .page-card {
+        border-radius: 16px !important;
+        padding: 24px 20px !important;
+        margin: 12px auto !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        min-height: auto !important;
+    }
+}
+
+body[data-path="login"] .page-card-head {
+    align-items: flex-start !important;
+    margin-bottom: 8px !important;
+}
+
+body[data-path="login"] .page-card-head img.app-logo {
+    max-height: 34px !important;
+    height: 34px !important;
+    width: auto !important;
+    margin-bottom: 8px !important;
+}
+
+body[data-path="login"] .page-card-head h4,
+body[data-path="login"] .text-3xl-bold {
+    color: #ffffff !important;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+}
+
+body[data-path="login"] .page-card-subtitle,
+body[data-path="login"] .text-p-base {
+    color: #94a3b8 !important;
+    font-size: 14px !important;
+}
+
+body[data-path="login"] label,
+body[data-path="login"] .text-ink-gray-5 {
+    color: #cbd5e1 !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+}
+
+body[data-path="login"] .page-card-body input[type="text"],
+body[data-path="login"] .page-card-body input[type="email"],
+body[data-path="login"] .page-card-body input[type="password"],
+body[data-path="login"] .form-control {
+    background-color: #0b1324 !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    color: #ffffff !important;
+    height: 42px !important;
+    border-radius: 8px !important;
+    padding: 8px 12px !important;
+    font-size: 15px !important;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+body[data-path="login"] .page-card-body input:focus,
+body[data-path="login"] .form-control:focus {
+    border-color: #FF6B00 !important;
+    box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.25) !important;
+    outline: none !important;
+}
+
+body[data-path="login"] .page-card-body ::placeholder {
+    color: #475569 !important;
+}
+
+body[data-path="login"] .password-field .toggle-password {
+    stroke: #94a3b8 !important;
+}
+
+body[data-path="login"] .es-button[data-variant="solid"],
+body[data-path="login"] button[type="submit"],
+body[data-path="login"] .btn-login,
+body[data-path="login"] .btn-signup {
+    background-color: #FF6B00 !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    border-radius: 8px !important;
+    border: none !important;
+    box-shadow: 0 4px 14px rgba(255, 107, 0, 0.35) !important;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+body[data-path="login"] .es-button[data-variant="solid"]:hover,
+body[data-path="login"] button[type="submit"]:hover,
+body[data-path="login"] .btn-login:hover,
+body[data-path="login"] .btn-signup:hover {
+    background-color: #e05a00 !important;
+}
+
+body[data-path="login"] button:disabled,
+body[data-path="login"] .es-button:disabled,
+body[data-path="login"] .btn-signup:disabled,
+body[data-path="login"] .btn-forgot:disabled {
+    background-color: rgba(255, 107, 0, 0.35) !important;
+    color: rgba(255, 255, 255, 0.6) !important;
+    cursor: not-allowed !important;
+    box-shadow: none !important;
+}
+
+body[data-path="login"] .field-error {
+    color: #f87171 !important;
+    font-size: 13px !important;
+    margin-top: 4px !important;
+}
+
+body[data-path="login"] .es-alert {
+    background-color: #1e293b !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #f1f5f9 !important;
+    border-radius: 8px !important;
+    padding: 10px 14px !important;
+}
+
+body[data-path="login"] .es-alert[data-theme="red"] {
+    background-color: rgba(239, 68, 68, 0.15) !important;
+    border-color: rgba(239, 68, 68, 0.3) !important;
+    color: #fca5a5 !important;
+}
+
+body[data-path="login"] .es-alert[data-theme="green"] {
+    background-color: rgba(16, 185, 129, 0.15) !important;
+    border-color: rgba(16, 185, 129, 0.3) !important;
+    color: #6ee7b7 !important;
+}
+
+body[data-path="login"] .sign-up-message,
+body[data-path="login"] .text-ink-gray-6 {
+    color: #94a3b8 !important;
+    font-size: 14px !important;
+}
+
+body[data-path="login"] a,
+body[data-path="login"] .text-p-sm-semibold {
+    color: #FF6B00 !important;
+    text-decoration: none !important;
+    font-weight: 600 !important;
+}
+
+body[data-path="login"] a:hover {
+    color: #ffa040 !important;
+    text-decoration: underline !important;
+}
+
+body[data-path="login"] .signup-disabled-message .indicator {
+    background-color: #1e293b !important;
+    color: #94a3b8 !important;
+}
+
+/* -------------------------------------------------------------------------
+   WhatsApp Auth Tabs & Controls
+   ------------------------------------------------------------------------- */
+.qb-wa-auth-wrapper {
+    width: 100%;
+}
+
+.qb-auth-tabs {
+    background: #0b1324;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.qb-tab-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.qb-tab-btn.active {
+    background: #1e293b;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.qb-phone-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.qb-country-code {
+    position: absolute;
+    left: 12px;
+    color: #94a3b8;
+    font-weight: 600;
+    font-size: 14px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.qb-phone-input {
+    padding-left: 48px !important;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+}
+
+.qb-wa-btn {
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    font-size: 15px !important;
+    height: 44px !important;
+    border-radius: 8px !important;
+    border: none !important;
+    box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    cursor: pointer;
+    transition: transform 0.1s ease, filter 0.2s ease !important;
+}
+
+.qb-wa-btn:hover {
+    filter: brightness(1.08);
+}
+
+.qb-wa-action-btn {
+    background: rgba(37, 211, 102, 0.15);
+    color: #25D366 !important;
+    border: 1px solid rgba(37, 211, 102, 0.3);
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: background 0.2s ease;
+}
+
+.qb-wa-action-btn:hover {
+    background: rgba(37, 211, 102, 0.25);
+    color: #4ade80 !important;
+}
+
+.qb-otp-notice {
+    background: #0b1324;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.qb-dev-badge {
+    background: rgba(255, 107, 0, 0.15);
+    color: #ff9838;
+    border: 1px dashed rgba(255, 107, 0, 0.4);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.qb-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 2px;
+}
+
+.qb-form-row {
+    display: flex;
+    gap: 12px;
+}
+
+.qb-form-row > * {
+    flex: 1;
+    min-width: 0;
+}
+
+@media (max-width: 480px) {
+    .qb-form-row {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+.qb-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #cbd5e1 !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    margin: 0 !important;
+}
+
+.qb-input-wrap {
+    position: relative;
+    width: 100%;
+}
+
+.qb-input-wrap .form-control {
+    padding-right: 40px !important;
+}
+
+.qb-pwd-toggle {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 6px;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    border-radius: 4px;
+    transition: color 0.15s ease;
+}
+
+.qb-pwd-toggle:hover {
+    color: #ffffff;
+}
+
+.qb-primary-btn {
+    background: linear-gradient(135deg, #FF6B00 0%, #FF8533 100%) !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    border-radius: 8px !important;
+    border: none !important;
+    box-shadow: 0 4px 16px rgba(255, 107, 0, 0.38) !important;
+    cursor: pointer;
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    transition: all 0.2s ease !important;
+    margin-top: 4px !important;
+}
+
+.qb-primary-btn:hover {
+    background: linear-gradient(135deg, #e05a00 0%, #FF6B00 100%) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(255, 107, 0, 0.48) !important;
+}
+
+.qb-primary-btn:active {
+    transform: translateY(0);
+}
+
+.qb-primary-btn:disabled {
+    background: rgba(255, 107, 0, 0.35) !important;
+    color: rgba(255, 255, 255, 0.6) !important;
+    cursor: not-allowed !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.qb-auth-footer {
+    text-align: center;
+    font-size: 13.5px;
+    color: #94a3b8;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.qb-auth-footer a {
+    color: #FF6B00 !important;
+    font-weight: 600 !important;
+    margin-left: 4px;
+    text-decoration: none !important;
+}
+
+.qb-auth-footer a:hover {
+    text-decoration: underline !important;
+    color: #ffa040 !important;
+}
+
+.qb-otp-banner {
+    background: #0b1324;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.qb-success-banner {
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.qb-alert {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.qb-alert[data-theme="red"] {
+    background-color: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #fca5a5;
+}
+
+.qb-alert[data-theme="green"] {
+    background-color: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: #6ee7b7;
+}
+
+.qb-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 14px center !important;
+    background-size: 16px !important;
+    padding-right: 40px !important;
+    cursor: pointer;
+}
+
+.qb-select option {
+    background-color: #121c2e;
+    color: #ffffff;
+}
+
+/* -------------------------------------------------------------------------
+   Multi-Step Email OTP Sign-Up Stepper & Inputs
+   ------------------------------------------------------------------------- */
+.qb-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.qb-step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.qb-step-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #1e293b;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+}
+
+.qb-step-active {
+    color: #f8fafc;
+}
+
+.qb-step-active .qb-step-num {
+    background: #FF6B00;
+    color: #ffffff;
+    box-shadow: 0 0 8px rgba(255, 107, 0, 0.5);
+}
+
+.qb-step-done {
+    color: #10b981;
+}
+
+.qb-step-done .qb-step-num {
+    background: #10b981;
+    color: #ffffff;
+}
+
+.qb-step-line {
+    flex: 1;
+    height: 2px;
+    background: #1e293b;
+    margin: 0 8px;
+}
+
+.qb-otp-input {
+    font-family: monospace;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    letter-spacing: 10px !important;
+    text-align: center !important;
+    padding: 10px 12px !important;
+}
+
+.qb-otp-sent-info {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.qb-verified-badge {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+}
+
+/* -------------------------------------------------------------------------
+   Dark theme modal & alert fixes for /login
+   ------------------------------------------------------------------------- */
+body[data-path="login"] .modal-content {
+    background: #0b1324 !important;
+    color: #f8fafc !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.6) !important;
+}
+
+body[data-path="login"] .modal-header,
+body[data-path="login"] .modal-footer {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+body[data-path="login"] .modal-title,
+body[data-path="login"] .modal-body {
+    color: #f8fafc !important;
+}
+
+body[data-path="login"] .modal-footer .btn-secondary,
+body[data-path="login"] .modal-footer .btn-default {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+
+
+/* -------------------------------------------------------------------------
+   Lock QuberBill Auth Card on /login & prevent Frappe section race condition
+   ------------------------------------------------------------------------- */
+body[data-path="login"] section.for-signup,
+body[data-path="login"] section.for-forgot,
+body[data-path="login"] section.for-login-with-email-link,
+body[data-path="login"] .sign-up-message,
+body[data-path="login"] .form-signin {
+    display: none !important;
+}
+
+body[data-path="login"] section.for-login {
+    display: block !important;
+}

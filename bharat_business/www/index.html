@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="theme-color" content="#090d16">
+    <meta name="color-scheme" content="dark">
     <title>QuberBill &trade; &mdash; Smart Billing &amp; POS for Indian Businesses</title>
     <meta name="description" content="Lightning-fast GST billing, instant dynamic UPI QR payments, 2&quot; and 3&quot; thermal receipt printing, and live stock tracking designed for Indian retail and small businesses.">
     <link rel="shortcut icon" href="/assets/bharat_business/images/favicon.ico" type="image/x-icon">
@@ -14,6 +16,7 @@
            QuberBill Design System - Trustworthy, Clean & Modern Dark Theme
            ------------------------------------------------------------- */
         :root {
+            color-scheme: dark;
             --qb-bg: #090d16;
             --qb-bg-subtle: #0f1726;
             --qb-surface: #121c2e;
@@ -49,15 +52,20 @@
 
         html {
             scroll-behavior: smooth;
+            background-color: var(--qb-bg) !important;
+            width: 100%;
+            overflow-x: hidden;
         }
 
         body {
             font-family: var(--qb-font);
             color: var(--qb-text-muted);
-            background-color: var(--qb-bg);
+            background-color: var(--qb-bg) !important;
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
+            width: 100%;
+            min-height: 100vh;
         }
 
         a {
@@ -729,13 +737,15 @@
             background: var(--qb-surface);
             border: 1px solid var(--qb-border);
             border-radius: var(--qb-radius-sm);
-            padding: 20px 24px;
+            padding: 18px 20px;
             cursor: pointer;
             transition: all 0.2s ease;
+            user-select: none;
         }
 
         .faq-item:hover {
             border-color: rgba(255, 255, 255, 0.2);
+            background: var(--qb-surface-hover);
         }
 
         .faq-question {
@@ -745,18 +755,34 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
         }
 
         .faq-question svg {
             color: var(--qb-orange);
             flex-shrink: 0;
+            transition: transform 0.25s ease;
+        }
+
+        .faq-item.active .faq-question svg {
+            transform: rotate(180deg);
         }
 
         .faq-answer {
-            margin-top: 10px;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            margin-top: 0;
             font-size: 0.92rem;
             color: var(--qb-text-muted);
             line-height: 1.6;
+            transition: max-height 0.3s ease, opacity 0.25s ease, margin-top 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 400px;
+            opacity: 1;
+            margin-top: 12px;
         }
 
         /* -------------------------------------------------------------
@@ -890,24 +916,26 @@
            ------------------------------------------------------------- */
         .btn-text-full { display: inline; }
         .btn-text-short { display: none; }
+        .btn-text-micro { display: none; }
         .mobile-toggle {
             display: none;
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.18);
             border-radius: var(--qb-radius-sm);
             color: #f1f5f9;
-            width: 38px;
-            height: 38px;
+            width: 42px;
+            height: 42px;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             padding: 0;
             transition: all 0.2s ease;
             flex-shrink: 0;
+            touch-action: manipulation;
         }
-        .mobile-toggle:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 255, 255, 0.3);
+        .mobile-toggle:hover, .mobile-toggle:active {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.35);
         }
         .mobile-toggle .icon-close { display: none; }
         .mobile-toggle.active .icon-hamburger { display: none; }
@@ -915,50 +943,70 @@
 
         .mobile-menu {
             display: none;
-            background: #0c1424;
+            background: rgba(12, 20, 36, 0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--qb-border);
             padding: 16px 20px 24px;
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.5);
         }
         .mobile-menu.open {
             display: block;
-            animation: mobileSlide 0.2s ease-out;
+            animation: mobileSlide 0.22s cubic-bezier(0.16, 1, 0.3, 1);
         }
         @keyframes mobileSlide {
-            from { opacity: 0; transform: translateY(-8px); }
+            from { opacity: 0; transform: translateY(-10px); }
             to { opacity: 1; transform: translateY(0); }
         }
         .mobile-nav-links {
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 2px;
+            gap: 4px;
             margin-bottom: 18px;
         }
         .mobile-nav-links a {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 11px 12px;
-            border-radius: 8px;
+            padding: 13px 14px;
+            border-radius: 10px;
             color: #e2e8f0;
-            font-size: 0.98rem;
-            font-weight: 500;
+            font-size: 1.02rem;
+            font-weight: 600;
             text-decoration: none;
-            transition: background 0.15s;
+            transition: background 0.15s, color 0.15s;
+            touch-action: manipulation;
         }
-        .mobile-nav-links a:hover {
-            background: rgba(255, 255, 255, 0.06);
-            color: #fff;
+        .mobile-nav-links a:hover, .mobile-nav-links a:active {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+        }
+        .mobile-nav-links a span {
+            color: var(--qb-orange);
+            font-size: 1.15rem;
+            transition: transform 0.15s ease;
+        }
+        .mobile-nav-links a:hover span, .mobile-nav-links a:active span {
+            transform: translateX(4px);
         }
         .mobile-menu-actions {
             display: flex;
             flex-direction: column;
-            gap: 10px;
-            padding-top: 14px;
+            gap: 12px;
+            padding-top: 16px;
             border-top: 1px solid var(--qb-border);
         }
+        .mobile-menu-actions .btn {
+            width: 100%;
+            justify-content: center;
+            min-height: 46px;
+            font-size: 0.98rem;
+            font-weight: 600;
+        }
 
-        @media (max-width: 768px) {
+        /* Responsive tablet & mobile breakpoints */
+        @media (max-width: 900px) {
             .nav-links {
                 display: none;
             }
@@ -969,47 +1017,53 @@
 
         @media (max-width: 640px) {
             .section {
-                padding: 48px 0;
+                padding: 44px 0;
+            }
+            .section-header {
+                margin-bottom: 32px;
             }
             .navbar-inner {
-                height: 58px;
-                padding: 0 14px;
+                height: 60px;
+                padding: 0 16px;
             }
             .navbar-brand img {
-                height: 26px;
+                height: 28px;
+                max-width: 140px;
             }
             .nav-actions {
                 gap: 8px;
             }
+            /* Hide secondary Sign In button on mobile top bar - keep single clear CTA + hamburger */
             .btn-nav-login {
-                padding: 6px 12px;
-                font-size: 0.82rem;
-                white-space: nowrap;
+                display: none !important;
             }
             .btn-nav-pos {
-                padding: 6px 12px;
-                font-size: 0.82rem;
+                padding: 7px 13px;
+                font-size: 0.84rem;
                 white-space: nowrap;
+                min-height: 38px;
+                border-radius: var(--qb-radius-sm);
             }
             .btn-text-full { display: none; }
             .btn-text-short { display: inline; }
+            .btn-text-micro { display: none; }
 
-            /* Hero mobile typography & padding */
+            /* Hero mobile typography & layout */
             .hero {
-                padding: 38px 0 46px;
+                padding: 34px 0 46px;
             }
             .hero-grid {
                 gap: 28px;
             }
             .hero-content h1 {
-                font-size: 1.85rem;
-                line-height: 1.22;
-                letter-spacing: -0.015em;
+                font-size: clamp(1.85rem, 6.8vw, 2.3rem);
+                line-height: 1.18;
+                letter-spacing: -0.02em;
                 margin-bottom: 14px;
             }
             .hero-content p.subtitle {
-                font-size: 0.94rem;
-                line-height: 1.55;
+                font-size: 0.95rem;
+                line-height: 1.6;
                 margin-bottom: 22px;
             }
             .badge {
@@ -1019,63 +1073,182 @@
             }
             .hero-actions {
                 flex-direction: column;
-                gap: 10px;
+                gap: 12px;
                 width: 100%;
-                margin-bottom: 22px;
+                margin-bottom: 24px;
             }
             .hero-actions .btn {
                 width: 100%;
-                padding: 13px 18px;
-                font-size: 0.95rem;
+                padding: 14px 18px;
+                font-size: 0.98rem;
+                min-height: 48px;
             }
             .hero-highlights {
                 grid-template-columns: 1fr;
-                gap: 8px;
+                gap: 9px;
                 padding-top: 16px;
             }
             .highlight-item {
+                font-size: 0.9rem;
+            }
+
+            /* Live POS card */
+            .hero-card {
+                margin-top: 4px;
+                border-radius: var(--qb-radius-md);
+                box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+            }
+            .card-topbar {
+                padding: 12px 14px;
+            }
+            .card-topbar .store-name {
+                font-size: 0.92rem;
+            }
+            .card-body {
+                padding: 14px;
+            }
+            .bill-header {
+                font-size: 0.8rem;
+                gap: 6px;
+                padding-bottom: 10px;
+                margin-bottom: 12px;
+            }
+            .bill-item-name {
                 font-size: 0.88rem;
             }
-            .hero-card {
-                margin-top: 8px;
-                border-radius: var(--qb-radius-md);
+            .bill-item-price {
+                font-size: 0.9rem;
             }
-            .biz-grid {
-                grid-template-columns: 1fr;
-                gap: 14px;
+            .bill-calc {
+                padding: 10px 12px;
+                font-size: 0.82rem;
+                margin-bottom: 12px;
+            }
+            .bill-calc-total {
+                font-size: 1.15rem;
+                padding-top: 8px;
+            }
+            .bill-payment-box {
+                font-size: 0.8rem;
+                padding: 10px 12px;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+
+            /* Trust metrics */
+            .trust-strip {
+                padding: 24px 0;
             }
             .trust-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+            .trust-item h3 {
+                font-size: 1.6rem;
+            }
+            .trust-item p {
+                font-size: 0.82rem;
+            }
+
+            /* Pillars & steps */
+            .pillar-card, .step-card {
+                padding: 22px 18px;
+            }
+            .step-badge {
+                width: 34px;
+                height: 34px;
+                font-size: 0.95rem;
+                margin-bottom: 12px;
+            }
+
+            /* Industries grid */
+            .biz-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .biz-card {
+                padding: 14px 12px;
+            }
+            .biz-card-icon {
+                width: 36px;
+                height: 36px;
+                margin-bottom: 8px;
+            }
+            .biz-card h4 {
+                font-size: 0.92rem;
+            }
+            .biz-card p {
+                font-size: 0.78rem;
+                line-height: 1.45;
+            }
+
+            /* Guarantee Box */
+            .guarantee-box {
+                padding: 20px 16px;
+                gap: 16px;
+                margin-top: 28px;
+            }
+
+            /* CTA banner */
+            .cta-section {
+                padding: 48px 0;
+            }
+            .cta-box h2 {
+                font-size: 1.65rem;
+            }
+            .cta-box p {
+                font-size: 0.92rem;
+                margin-bottom: 22px;
+            }
+            .cta-actions {
+                flex-direction: column;
+                width: 100%;
+                gap: 10px;
+            }
+            .cta-actions .btn {
+                width: 100%;
+                min-height: 48px;
+            }
+
+            /* Footer */
+            .footer {
+                padding: 36px 0 20px;
             }
             .footer-grid {
                 grid-template-columns: 1fr;
                 gap: 24px;
+                margin-bottom: 24px;
             }
             .footer-bottom {
                 flex-direction: column;
-                gap: 10px;
+                gap: 8px;
                 text-align: center;
             }
         }
 
-        @media (max-width: 400px) {
+        @media (max-width: 380px) {
             .navbar-inner {
                 padding: 0 10px;
             }
             .navbar-brand img {
-                height: 23px;
-            }
-            .btn-nav-login {
-                padding: 5px 8px;
-                font-size: 0.78rem;
+                height: 24px;
+                max-width: 110px;
             }
             .btn-nav-pos {
-                padding: 5px 9px;
+                padding: 6px 9px;
                 font-size: 0.78rem;
             }
+            .btn-text-short { display: none; }
+            .btn-text-micro { display: inline; }
+            .mobile-toggle {
+                width: 38px;
+                height: 38px;
+            }
+            .biz-grid {
+                grid-template-columns: 1fr;
+            }
             .hero-content h1 {
-                font-size: 1.68rem;
+                font-size: 1.65rem;
             }
         }
     </style>
@@ -1088,7 +1261,7 @@
     <header class="navbar">
         <div class="container navbar-inner">
             <a href="/" class="navbar-brand">
-                <img src="/assets/bharat_business/images/quberbill-logo.png" alt="QuberBill Logo">
+                <img src="/assets/bharat_business/images/quberbill-logo-white.png" alt="QuberBill Logo" class="brand-logo">
             </a>
 
             <nav>
@@ -1105,6 +1278,7 @@
                 <a href="/login#signup" class="btn-nav-pos">
                     <span class="btn-text-full">Create Free Account</span>
                     <span class="btn-text-short">Start Free</span>
+                    <span class="btn-text-micro">Free</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
                 </a>
                 <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Navigation" onclick="toggleMobileNav()">
@@ -1475,7 +1649,7 @@
             </div>
 
             <div class="faq-wrapper">
-                <div class="faq-item">
+                <div class="faq-item active" onclick="toggleFaq(this)">
                     <div class="faq-question">
                         <span>Do I need to buy expensive POS hardware or billing machines?</span>
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
@@ -1485,7 +1659,7 @@
                     </div>
                 </div>
 
-                <div class="faq-item">
+                <div class="faq-item" onclick="toggleFaq(this)">
                     <div class="faq-question">
                         <span>How do Dynamic UPI QR code payments work?</span>
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
@@ -1495,7 +1669,7 @@
                     </div>
                 </div>
 
-                <div class="faq-item">
+                <div class="faq-item" onclick="toggleFaq(this)">
                     <div class="faq-question">
                         <span>Can I print receipts on 2-inch and 3-inch thermal printers?</span>
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
@@ -1505,7 +1679,7 @@
                     </div>
                 </div>
 
-                <div class="faq-item">
+                <div class="faq-item" onclick="toggleFaq(this)">
                     <div class="faq-question">
                         <span>Is my business and sales data secure?</span>
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
@@ -1541,7 +1715,7 @@
     <footer class="footer">
         <div class="container footer-grid">
             <div class="footer-about">
-                <img src="/assets/bharat_business/images/quberbill-logo.png" alt="QuberBill">
+                <img src="/assets/bharat_business/images/quberbill-logo-white.png" alt="QuberBill" class="footer-logo">
                 <p>Smart, high-speed billing and business management platform designed specifically for Indian retail and small businesses.</p>
             </div>
 
@@ -1590,6 +1764,27 @@
                 btn.classList.toggle("active");
             }
         }
+
+        function toggleFaq(item) {
+            const isActive = item.classList.contains("active");
+            document.querySelectorAll(".faq-item").forEach(function(el) {
+                el.classList.remove("active");
+            });
+            if (!isActive) {
+                item.classList.add("active");
+            }
+        }
+
+        // Close mobile drawer on outside tap
+        document.addEventListener("click", function(e) {
+            const menu = document.getElementById("mobileMenu");
+            const btn = document.getElementById("mobileToggle");
+            if (menu && menu.classList.contains("open")) {
+                if (!menu.contains(e.target) && !btn.contains(e.target)) {
+                    toggleMobileNav();
+                }
+            }
+        });
     </script>
 </body>
 </html>

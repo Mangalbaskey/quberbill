@@ -44,11 +44,11 @@ def _setup_branding():
             ws = frappe.get_single("Website Settings")
             ws.app_name = "QuberBill"
             ws.home_page = "index"
-            ws.app_logo = "/assets/bharat_business/images/quberbill-logo.png"
+            ws.app_logo = "/assets/bharat_business/images/quberbill-logo-white.png"
             ws.favicon = "/assets/bharat_business/images/favicon.png"
-            ws.splash_image = "/assets/bharat_business/images/quberbill-logo.png"
-            ws.banner_image = "/assets/bharat_business/images/quberbill-logo.png"
-            ws.brand_html = '<img src="/assets/bharat_business/images/quberbill-logo.png" style="max-height: 32px;" alt="QuberBill">'
+            ws.splash_image = "/assets/bharat_business/images/quberbill-logo-white.png"
+            ws.banner_image = "/assets/bharat_business/images/quberbill-logo-white.png"
+            ws.brand_html = '<img src="/assets/bharat_business/images/quberbill-logo-white.png" style="max-height: 32px;" alt="QuberBill">'
             ws.disable_signup = 0  # Enable public user registration on /login
             ws.hide_footer_signup = 0
             ws.save(ignore_permissions=True)
@@ -64,6 +64,7 @@ def _setup_branding():
         if frappe.db.exists("DocType", "System Settings"):
             ss = frappe.get_single("System Settings")
             ss.app_name = "QuberBill"
+            ss.allow_login_using_mobile_number = 1
             if not ss.country:
                 ss.country = "India"
             if not ss.currency:
