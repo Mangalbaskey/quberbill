@@ -139,6 +139,7 @@ jinja = {
 # Authentication & Routing Hooks
 # ---------------------------------------------------------------------------
 on_login = "bharat_business.setup.auth_routing.on_login"
+get_website_user_home_page = "bharat_business.setup.auth_routing.get_website_user_home_page"
 
 # ---------------------------------------------------------------------------
 # Website / Portal / Landing Page

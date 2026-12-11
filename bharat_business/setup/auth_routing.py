@@ -76,3 +76,8 @@ def demo_login():
 
     frappe.local.login_manager.login_as(demo_email)
     return {"status": "ok", "redirect_to": "/app/home"}
+
+
+def get_website_user_home_page(user):
+    """Allow logged-in users to view the landing page at /."""
+    return "index"
