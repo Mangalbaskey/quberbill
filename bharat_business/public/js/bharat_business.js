@@ -96,8 +96,32 @@ bharat_business = {
 frappe.provide('quberbill');
 window.quberbill = bharat_business;
 
-// On every page load, apply branding and redirect to onboarding if needed
+// Hide ERPNext from the app switcher (keep QuberBill + Framework)
+function hideNonClientApps() {
+    document.querySelectorAll('.desktop-icon, .app-item, .app-icon, [data-app-name], a[href]').forEach(function (el) {
+        const text = (el.innerText || '').trim();
+        const appName = (el.getAttribute('data-app-name') || '').toLowerCase();
+        const href = (el.getAttribute('href') || '').toLowerCase();
+        if (
+            text === 'ERPNext' ||
+            appName === 'erpnext' ||
+            href === '/app/erpnext'
+        ) {
+            el.style.display = 'none';
+        }
+    });
+}
+
+// On every page load, apply branding and hide non-client apps
+document.addEventListener('DOMContentLoaded', hideNonClientApps);
 frappe.after_ajax(function () {
+    bharat_business.applyBranding();
+    hideNonClientApps();
+});
+new MutationObserver(hideNonClientApps).observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+});
     bharat_business.applyBranding();
     if (bharat_business.isBBUser()) {
         bharat_business.checkOnboarding();

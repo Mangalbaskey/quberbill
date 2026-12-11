@@ -33,7 +33,7 @@ add_to_apps_screen = [
         "name": "bharat_business",
         "logo": "/assets/bharat_business/images/quberbill-icon.png",
         "title": "QuberBill",
-        "route": "/app",
+        "route": "/app/home",
         "setup_wizard_text": "Smart Billing & Operating Platform for Indian Businesses.",
     }
 ]

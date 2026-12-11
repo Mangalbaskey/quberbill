@@ -78,6 +78,10 @@
                             Sign In to Counter →
                         </button>
 
+                        <button type="button" id="qb-btn-demo" class="qb-secondary-btn" style="width: 100%; margin-top: 10px;">
+                            Try Demo (No Account Needed)
+                        </button>
+
                         <div class="qb-auth-footer">
                             Don't have an account? 
                             <a href="#signup" id="qb-link-to-signup">Create Free Account</a>
@@ -347,6 +351,28 @@
     }
 
     function bindEvents() {
+        // Try Demo click
+        $(document).on("click", "#qb-btn-demo", function () {
+            const $btn = $(this);
+            $btn.prop("disabled", true).text("Starting Demo...");
+            hideAlert();
+            frappe.call({
+                method: "bharat_business.setup.auth_routing.demo_login",
+                callback: function (r) {
+                    if (r.message && r.message.redirect_to) {
+                        window.location.href = r.message.redirect_to;
+                    } else {
+                        $btn.prop("disabled", false).text("Try Demo (No Account Needed)");
+                        showAlert("Could not start demo. Please try again.", "red");
+                    }
+                },
+                error: function () {
+                    $btn.prop("disabled", false).text("Try Demo (No Account Needed)");
+                    showAlert("Could not start demo. Please try again.", "red");
+                }
+            });
+        });
+
         // Navigation clicks
         $(document).on("click", "#qb-link-to-signup, a[href='#signup']", function (e) {
             e.preventDefault();

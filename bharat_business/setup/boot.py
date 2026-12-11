@@ -56,3 +56,17 @@ def boot_session(bootinfo):
         frappe.log_error(frappe.get_traceback(), "[bharat_business] boot_session error")
 
     bootinfo["bharat_business"] = bb_context
+
+    # Hide ERPNext from /desk for non-Administrator users (keep QuberBill + Framework)
+    if frappe.session.user != "Administrator":
+        if isinstance(bootinfo.get("app_data"), list):
+            bootinfo["app_data"] = [
+                app for app in bootinfo["app_data"]
+                if app.get("app_name") in ("bharat_business", "frappe")
+            ]
+        if isinstance(bootinfo.get("desktop_icons"), list):
+            bootinfo["desktop_icons"] = [
+                icon for icon in bootinfo["desktop_icons"]
+                if icon.get("app") in ("bharat_business", "frappe")
+                or icon.get("label") in ("QuberBill", "Framework")
+            ]
